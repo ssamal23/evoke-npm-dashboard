@@ -235,6 +235,17 @@ function useReleases() {
 
 /* ───────────── Summary + history ───────────── */
 
+/** A small (i) icon with a hover and keyboard tooltip. */
+function InfoTip({ text }: { text: string }) {
+  return (
+    <span className="info" tabIndex={0} role="img" aria-label={text} title={text}>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" />
+      </svg>
+    </span>
+  );
+}
+
 function Summary({ current, count, shared, onOpen, onGetNpm }: { current: Release; count: number; shared: SharedProjects; onOpen: (v: string, el: HTMLElement) => void; onGetNpm: (v: string, el: HTMLElement) => void }) {
   const loading = shared.status === 'loading';
   return (
@@ -247,7 +258,7 @@ function Summary({ current, count, shared, onOpen, onGetNpm }: { current: Releas
             {current.version}
           </button>
         </div>
-        <span className="status current">Current</span>
+        <div className="sub">{current.date ? `Released ${shortDay(current.date)}` : 'Current release'}</div>
       </div>
       <div>
         <div className="label">Projects using</div>
@@ -292,9 +303,9 @@ function History({ releases: all, shared, onOpen, onGetNpm }: { releases: Releas
             <th>Version</th>
             <th>Status</th>
             <th>Released</th>
-            <th className="center">Download Skill</th>
-            <th className="center">Get NPM</th>
-            <th>Projects</th>
+            <th className="num">Projects</th>
+            <th className="center">Download Skill <InfoTip text="Download the changelog (.md) for this version" /></th>
+            <th className="center">Get NPM <InfoTip text="Get the npm install link for this version" /></th>
           </tr>
         </thead>
         <tbody>
@@ -313,6 +324,7 @@ function History({ releases: all, shared, onOpen, onGetNpm }: { releases: Releas
                 </td>
                 <td><span className={`status ${status[0]}`}>{status[1]}</span></td>
                 <td className="muted">{shortDay(r.date)}</td>
+                <td className="num">{shared.status === 'loading' ? <span className="muted">—</span> : projectsFor(shared, r.version).length}</td>
                 <td className="center">
                   <button className="icon-btn" aria-label={`Download changelog for ${r.version}`} onClick={(e) => { e.stopPropagation(); downloadMd(r); }}>
                     <Icon name="download" />
@@ -320,10 +332,9 @@ function History({ releases: all, shared, onOpen, onGetNpm }: { releases: Releas
                 </td>
                 <td className="center">
                   <button type="button" className="btn" aria-haspopup="dialog" onClick={(e) => { e.stopPropagation(); onGetNpm(r.version, e.currentTarget); }}>
-                    Get NPM <Icon name="arrow" />
+                    Get NPM link <Icon name="arrow" />
                   </button>
                 </td>
-                <td className="num">{shared.status === 'loading' ? <span className="muted">—</span> : projectsFor(shared, r.version).length}</td>
               </tr>
             );
           })}
@@ -543,10 +554,7 @@ export default function App() {
     </div>
     <div className="page">
       <header className="top">
-        <div>
-          <div className="eyebrow">Version control</div>
-          <h1>Design System</h1>
-        </div>
+        <h1>Version control</h1>
         <div className="top-meta">
           {current?.date && <div>Last published {shortDay(releases.reduce((m, r) => (r.date > m ? r.date : m), ''))}</div>}
           {/* Only shown when something is wrong or still loading. */}
