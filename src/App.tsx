@@ -201,6 +201,9 @@ function projectsFor(shared: SharedProjects, version?: string): { client: string
   );
 }
 
+/** The dashboard starts at 0.2.1; earlier releases are not listed. */
+const FIRST_SHOWN = '0.2.1';
+
 function useReleases() {
   const [releases, setReleases] = useState<Release[]>([]);
   const [state, setState] = useState<'loading' | 'live' | 'error'>('loading');
@@ -210,7 +213,7 @@ function useReleases() {
       .then((d) => {
         const latest = d['dist-tags']?.latest;
         const list: Release[] = Object.keys(d.versions)
-          .filter((v) => !v.includes('-')) // hide pre-release builds such as 0.0.0-stage
+          .filter((v) => !v.includes('-') && cmpVersion(v, FIRST_SHOWN) >= 0) // hide pre-release builds such as 0.0.0-stage, and versions before 0.2.1
           .map((v) => ({
             version: v,
             date: d.time?.[v] ?? '',
@@ -226,7 +229,7 @@ function useReleases() {
       })
       .catch(() => {
         // Offline fallback: show the versions we have compatibility data for.
-        setReleases(Object.keys(COMPAT).sort((a, b) => cmpVersion(b, a)).map((v, i) => ({ version: v, date: '', latest: i === 0 })));
+        setReleases(Object.keys(COMPAT).filter((v) => cmpVersion(v, FIRST_SHOWN) >= 0).sort((a, b) => cmpVersion(b, a)).map((v, i) => ({ version: v, date: '', latest: i === 0 })));
         setState('error');
       });
   }, []);
