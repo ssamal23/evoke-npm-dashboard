@@ -595,6 +595,9 @@ export default function App() {
         />
       )}
     </div>
+    <footer className="site-footer">
+      <span>© {new Date().getFullYear()} Evoke Technologies. All rights reserved.</span>
+    </footer>
     </>
   );
 }
