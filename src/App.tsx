@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useId, useRef, useState } from 'react';
 import logoUrl from './assets/evoke-logo-white.svg';
 import { SlideOver } from './components/SlideOver';
 import { GetNpmDialog, type SaveResult } from './GetNpmDialog';
@@ -235,13 +235,15 @@ function useReleases() {
 
 /* ───────────── Summary + history ───────────── */
 
-/** A small (i) icon with a hover and keyboard tooltip. */
-function InfoTip({ text }: { text: string }) {
+/** A small (i) icon. The dark tooltip shows on hover and on keyboard focus. `align="end"` keeps it inside the card for the last column. */
+function InfoTip({ text, align = 'center' }: { text: string; align?: 'center' | 'end' }) {
+  const id = useId();
   return (
-    <span className="info" tabIndex={0} role="img" aria-label={text} title={text}>
+    <span className={`info ${align === 'end' ? 'tip-end' : ''}`} tabIndex={0} aria-label="More information" aria-describedby={id}>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" />
       </svg>
+      <span role="tooltip" id={id} className="tip">{text}</span>
     </span>
   );
 }
@@ -304,8 +306,8 @@ function History({ releases: all, shared, onOpen, onGetNpm }: { releases: Releas
             <th>Status</th>
             <th>Released</th>
             <th className="num">Projects</th>
-            <th className="center">Download Skill <InfoTip text="Download the changelog (.md) for this version" /></th>
-            <th className="center">Get NPM <InfoTip text="Get the npm install link for this version" /></th>
+            <th className="center">Download Skill <InfoTip text="Contains the skills you need to use this design system in your AI dev workflow." /></th>
+            <th className="center">Get NPM <InfoTip align="end" text="Register your client and project to get this version's npm install command." /></th>
           </tr>
         </thead>
         <tbody>
