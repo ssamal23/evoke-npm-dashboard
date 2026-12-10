@@ -53,6 +53,8 @@ export async function fetchProjects(): Promise<ProjectRow[]> {
 }
 
 export async function addProject(row: ProjectRow): Promise<void> {
+  // The server only accepts adds from the deployed site, so a request from localhost is always refused (403). Skip it.
+  if (/^(localhost|127.0.0.1|[::1])$/.test(location.hostname)) throw new Error('not saved from localhost');
   const res = await fetch(API_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
