@@ -20,10 +20,12 @@ code, pre { font-family: ui-monospace, Consolas, monospace; }
 .site-title { color: #fff; font-weight: 600; font-size: .95rem; }
 @media (max-width: 900px) { .site-header { padding: 0 16px; } }
 
-.site-footer { display: flex; align-items: center; min-height: 56px; margin-top: 24px; padding: 0 max(80px, calc((100% - 1280px) / 2 + 80px)); background: #050c24; color: rgba(255,255,255,.7); font-size: .85rem; }
-@media (max-width: 900px) { .site-footer { padding: 0 16px; } }
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+.site-footer { margin-top: auto; width: 100%; max-width: 1280px; margin-left: auto; margin-right: auto; padding: 0 80px 32px; box-sizing: border-box; }
+.site-footer span { display: block; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
+@media (max-width: 900px) { .site-footer { padding: 0 16px 24px; } }
 
-.page { max-width: 1280px; margin: 0 auto; padding: 40px 80px 64px; display: grid; gap: 20px; }
+.page { width: 100%; box-sizing: border-box; max-width: 1280px; margin: 0 auto; padding: 40px 80px 64px; display: grid; gap: 20px; }
 .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
 .eyebrow { text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; font-weight: 500; color: var(--muted); }
 h1 { font-size: 1.9rem; font-weight: 600; letter-spacing: -0.02em; }
