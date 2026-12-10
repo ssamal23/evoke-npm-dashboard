@@ -135,6 +135,9 @@ async function fetchComponents(version: string): Promise<string[]> {
   return names;
 }
 
+/** compat.json is shipped in the package from 0.3.1. Earlier releases use src/data/compat.ts and are never requested. */
+const FIRST_WITH_COMPAT = '0.3.1';
+
 async function fetchCompat(version: string): Promise<Pick<Compat, 'frameworks' | 'styling' | 'notes'>> {
   const res = await fetch(`https://unpkg.com/${PKG}@${version}/compat.json`);
   if (!res.ok) throw new Error(String(res.status));
@@ -154,8 +157,8 @@ function useLiveComponents(releases: Release[]) {
           .then((names) => { liveComponents[r.version] = names; if (!cancelled) setLoaded((n) => n + 1); })
           .catch(() => { /* keep the local fallback for this version */ });
       }
-      if (!compatTried.has(r.version)) {
-        compatTried.add(r.version); // releases before 0.3.1 have no compat.json: ask once, keep src/data/compat.ts
+      if (!compatTried.has(r.version) && cmpVersion(r.version, FIRST_WITH_COMPAT) >= 0) {
+        compatTried.add(r.version); // ask once per release
         fetchCompat(r.version)
           .then((c) => { liveCompat[r.version] = c; if (!cancelled) setLoaded((n) => n + 1); })
           .catch(() => { /* no compat.json for this version */ });
