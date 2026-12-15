@@ -75,7 +75,7 @@ main { display: grid; gap: 20px; }
 .history th:first-child, .history td:first-child { padding-left: 32px; }
 .history td { padding: 14px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
 .history th.center, .history td.center { text-align: center; }
-.history th.num, .history td.num { text-align: right; padding-right: 38px; }
+.history th.num, .history td.num { text-align: right; padding-right: 50px; }
 .info { position: relative; display: inline-flex; vertical-align: -3px; margin-left: 6px; color: var(--muted); cursor: help; }
 .info:hover, .info:focus-visible { color: var(--text); }
 .tip {
