@@ -61,6 +61,7 @@ main { display: grid; gap: 20px; }
 .icon-btn:hover { background: #eceef4; }
 
 .status { display: inline-block; font-size: .75rem; font-weight: 500; padding: 3px 10px; border-radius: 999px; margin-left: 6px; }
+.history .status { margin-left: 0; } /* pill edge lines up with the column header */
 .status.current { background: #e3f4e8; color: #0f5b27; margin-left: 0; }
 .status.deprecated { background: #fdebd0; color: #7a4600; }
 .status.previous { background: #eceef4; color: #3d4452; }
@@ -75,7 +76,8 @@ main { display: grid; gap: 20px; }
 .history th:first-child, .history td:first-child { padding-left: 32px; }
 .history td { padding: 14px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
 .history th.center, .history td.center { text-align: center; }
-.history th.num, .history td.num { text-align: right; padding-right: 32px; }
+.history th.num { text-align: right; padding-right: 38px; }
+.history td.num { text-align: right; padding-right: 40px; }
 .info { position: relative; display: inline-flex; vertical-align: -3px; margin-left: 6px; color: var(--muted); cursor: help; }
 .info:hover, .info:focus-visible { color: var(--text); }
 .tip {
