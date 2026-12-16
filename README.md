@@ -51,3 +51,16 @@ It handles Esc and click-outside to close, keeps keyboard focus inside the panel
 
 If a version has no `changelogs/<version>.md`, **Download .md** falls back to a summary generated from `compat.ts`.
 Pre-release versions (a dash in the version, such as `0.3.0-beta`) are hidden from the table.
+
+## Releasing the dashboard
+
+Merging to `main` does **not** update the live site. Vercel's Production Branch is `release`, so `main` only gets a preview deployment.
+
+To publish what is on `main`:
+
+```
+git fetch origin
+git push origin origin/main:release
+```
+
+Vercel then deploys `release` to production (https://evoke-npm-dashboard.vercel.app). If `release` already matches `main`, Git says "Everything up-to-date" and nothing is deployed.
