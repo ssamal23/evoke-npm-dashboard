@@ -308,8 +308,8 @@ function History({ releases: all, shared, onOpen, onGetNpm }: { releases: Releas
             <th>Status</th>
             <th>Released</th>
             <th className="num">Projects</th>
-            <th className="center">Download Skill <InfoTip text="Contains the skills you need to use this design system in your AI dev workflow." /></th>
-            <th className="center">Get NPM <InfoTip align="end" text="Register your client and project to get this version's npm install command." /></th>
+            <th className="center">Download Skill <InfoTip text="Download the skill file that teaches your AI assistant how to use this design system." /></th>
+            <th className="center">Get NPM <InfoTip align="end" text="Register your project to get the npm install command for this version." /></th>
           </tr>
         </thead>
         <tbody>
@@ -366,7 +366,7 @@ function Notes({ list }: { list: Entry[] }) {
   if (!noted.length) return null;
   return (
     <ul className="dnotes" aria-label="Notes">
-      {noted.map((e) => <li key={e.name}><strong>{e.name}:</strong> {e.note}</li>)}
+      {noted.map((e) => <li key={`${e.name}|${e.version}`}><strong>{e.name}:</strong> {e.note}</li>)}
     </ul>
   );
 }
@@ -414,7 +414,7 @@ function VersionDetails({ r, releases, shared, onClose, onGetNpm, returnFocusTo 
     <>
       <button type="button" className="dbtn" onClick={() => downloadMd(r)}><Icon name="download" /> Download .md</button>
       <button type="button" className="dbtn primary" aria-haspopup="dialog" onClick={(e) => onGetNpm(r.version, e.currentTarget)}>
-        Get NPM <Icon name="arrow" />
+        Get NPM link <Icon name="arrow" />
       </button>
     </>
   );
@@ -456,7 +456,7 @@ function VersionDetails({ r, releases, shared, onClose, onGetNpm, returnFocusTo 
             <thead><tr><th>Framework</th><th>Version</th></tr></thead>
             <tbody>
               {c.frameworks.map((e) => (
-                <tr key={e.name}><td>{e.name}</td><td className={e.version === '—' ? 'dmuted' : undefined}>{dash(e.version)}</td></tr>
+                <tr key={`${e.name}|${e.version}`}><td>{e.name}</td><td className={e.version === '—' ? 'dmuted' : undefined}>{dash(e.version)}</td></tr>
               ))}
             </tbody>
           </table>
