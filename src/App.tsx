@@ -308,8 +308,8 @@ function History({ releases: all, shared, onOpen, onGetNpm }: { releases: Releas
             <th>Status</th>
             <th>Released</th>
             <th className="num">Projects</th>
-            <th className="center">Download Skill <InfoTip text="Contains the skills you need to use this design system in your AI dev workflow." /></th>
-            <th className="center">Get NPM <InfoTip align="end" text="Register your client and project to get this version's npm install command." /></th>
+            <th className="center">Download Skill <InfoTip text="Download the skill file that teaches your AI assistant how to use this design system." /></th>
+            <th className="center">Get NPM <InfoTip align="end" text="Register your project to get the npm install command for this version." /></th>
           </tr>
         </thead>
         <tbody>
